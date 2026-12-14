@@ -2,7 +2,7 @@ import json
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
 
-from .common import DATA, detect_language
+from .common import DATA, detect_language, entity_labels
 from .store import connect
 
 
@@ -100,13 +100,14 @@ def top_targets(conn, limit=15, confirmed=True):
     ).fetchall()
     posts = defaultdict(set)
     labels = {}
+    names = entity_labels()
     for row in rows:
         raw = (row["target_raw"] or "").strip()
         if not raw:
             continue
         key = (row["target_id"] or raw).strip().lower()
         posts[key].add((row["channel"], row["msg_id"]))
-        labels.setdefault(key, raw)
+        labels.setdefault(key, names.get(key, raw))
     ordered = sorted(posts.items(), key=lambda item: -len(item[1]))
     return [(labels[key], len(items)) for key, items in ordered[:limit]]
 

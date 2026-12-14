@@ -206,7 +206,7 @@ def build_pdf(conn, path=OUTPUT):
             f"Критика есть в {quality['criticism_detected']} постах. Проверку на цель и цитату "
             f"прошли {quality['criticism_valid']}, подтверждено {confirmed_criticism}, "
             f"ещё {quality['criticism_pending']} ждут проверки. Причина перекоса — глоссарий: "
-            "393 из 627 проверок упираются в новые цели, которых нет в config/entities_kz.json.",
+            "393 из 627 проверок — новые цели, которых нет в config/entities_kz.json.",
             body,
         ),
     ])
