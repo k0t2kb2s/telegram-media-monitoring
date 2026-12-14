@@ -1,7 +1,19 @@
 .env
 .venv/
 __pycache__/
-data/
 tmp/
 *.session
 *.session-journal
+
+# данные пилота: в репозитории только готовые артефакты
+data/*
+!data/analysis.json
+!data/channels.csv
+!data/labeled_sample.csv
+!data/matrix.csv
+!data/owner_signals.csv
+!data/posts.db
+!data/report.md
+!data/review_queue.csv
+!data/report-assets/
+!data/report-assets/**

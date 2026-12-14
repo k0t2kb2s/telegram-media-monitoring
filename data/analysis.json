@@ -1,0 +1,350 @@
+{
+  "generated_at": "2026-12-14T11:32:37.293142+00:00",
+  "quality": {
+    "labels": 1698,
+    "invalid": 247,
+    "pending_review": 627,
+    "criticism_detected": 405,
+    "criticism_pending": 401,
+    "promotion_assessed": 1698,
+    "promotion_flagged": 102,
+    "accepted": 1071
+  },
+  "channels": [
+    {
+      "channel": "tengrinews",
+      "title": "Tengrinews.kz - Новости Казахстана",
+      "type": "Новостной портал",
+      "total": 300,
+      "labeled_valid": 144,
+      "gate_candidates": 0,
+      "criticism_any": 0,
+      "criticism_own": 0,
+      "reported_only": 0,
+      "rejected": 0,
+      "share_criticism_any": 0.0,
+      "share_criticism_own": 0.0,
+      "top_targets": [],
+      "all_mentioned_targets": [],
+      "techniques": [],
+      "avg_views_own_criticism": 0.0,
+      "avg_views_other": 36571.3
+    },
+    {
+      "channel": "zakonkz",
+      "title": "Zakon.kz - Новости Казахстана и мира",
+      "type": "Новостной портал",
+      "total": 300,
+      "labeled_valid": 208,
+      "gate_candidates": 0,
+      "criticism_any": 0,
+      "criticism_own": 0,
+      "reported_only": 0,
+      "rejected": 0,
+      "share_criticism_any": 0.0,
+      "share_criticism_own": 0.0,
+      "top_targets": [],
+      "all_mentioned_targets": [],
+      "techniques": [],
+      "avg_views_own_criticism": 0.0,
+      "avg_views_other": 14317.5
+    },
+    {
+      "channel": "ztb_qaz",
+      "title": "ZTB NEWS - Новости Казахстана",
+      "type": "Сетевое издание",
+      "total": 300,
+      "labeled_valid": 99,
+      "gate_candidates": 0,
+      "criticism_any": 0,
+      "criticism_own": 0,
+      "reported_only": 0,
+      "rejected": 0,
+      "share_criticism_any": 0.0,
+      "share_criticism_own": 0.0,
+      "top_targets": [],
+      "all_mentioned_targets": [],
+      "techniques": [],
+      "avg_views_own_criticism": 0.0,
+      "avg_views_other": 14399.6
+    },
+    {
+      "channel": "informburo_kz",
+      "title": "Informburo.kz – Новости Казахстана",
+      "type": "Новостной портал",
+      "total": 300,
+      "labeled_valid": 175,
+      "gate_candidates": 0,
+      "criticism_any": 0,
+      "criticism_own": 0,
+      "reported_only": 0,
+      "rejected": 0,
+      "share_criticism_any": 0.0,
+      "share_criticism_own": 0.0,
+      "top_targets": [],
+      "all_mentioned_targets": [],
+      "techniques": [],
+      "avg_views_own_criticism": 0.0,
+      "avg_views_other": 2582.5
+    },
+    {
+      "channel": "kaztag_tg",
+      "title": "KazTAG",
+      "type": "Информагентство",
+      "total": 300,
+      "labeled_valid": 208,
+      "gate_candidates": 0,
+      "criticism_any": 1,
+      "criticism_own": 1,
+      "reported_only": 0,
+      "rejected": 0,
+      "share_criticism_any": 0.005,
+      "share_criticism_own": 0.005,
+      "top_targets": [
+        {
+          "target": "Акиматы",
+          "count": 1,
+          "type": "govbody"
+        }
+      ],
+      "all_mentioned_targets": [
+        {
+          "target": "Акиматы",
+          "count": 1,
+          "type": "govbody"
+        }
+      ],
+      "techniques": [
+        {
+          "name": "factual_critique",
+          "count": 1
+        }
+      ],
+      "avg_views_own_criticism": 7444.0,
+      "avg_views_other": 7622.7
+    },
+    {
+      "channel": "vlastkz",
+      "title": "Власть - Новости Казахстана",
+      "type": "Аналитика/расследования",
+      "total": 300,
+      "labeled_valid": 141,
+      "gate_candidates": 0,
+      "criticism_any": 2,
+      "criticism_own": 2,
+      "reported_only": 0,
+      "rejected": 0,
+      "share_criticism_any": 0.014,
+      "share_criticism_own": 0.014,
+      "top_targets": [
+        {
+          "target": "Акиматы",
+          "count": 2,
+          "type": "govbody"
+        }
+      ],
+      "all_mentioned_targets": [
+        {
+          "target": "Акиматы",
+          "count": 2,
+          "type": "govbody"
+        }
+      ],
+      "techniques": [
+        {
+          "name": "factual_critique",
+          "count": 2
+        }
+      ],
+      "avg_views_own_criticism": 3446.5,
+      "avg_views_other": 3322.9
+    },
+    {
+      "channel": "ulysmediatg",
+      "title": "ВЫХОД К ПРАВДЕ",
+      "type": "Новостной портал",
+      "total": 300,
+      "labeled_valid": 96,
+      "gate_candidates": 0,
+      "criticism_any": 1,
+      "criticism_own": 0,
+      "reported_only": 1,
+      "rejected": 0,
+      "share_criticism_any": 0.01,
+      "share_criticism_own": 0.0,
+      "top_targets": [],
+      "all_mentioned_targets": [
+        {
+          "target": "Правительство РК",
+          "count": 1,
+          "type": "govbody"
+        }
+      ],
+      "techniques": [],
+      "avg_views_own_criticism": 0.0,
+      "avg_views_other": 2579.1
+    }
+  ],
+  "matrix": {
+    "vlastkz": {
+      "akimat": 2
+    },
+    "kaztag_tg": {
+      "akimat": 1
+    }
+  },
+  "targets_overall": [
+    {
+      "target": "Акиматы",
+      "count": 3
+    },
+    {
+      "target": "Правительство РК",
+      "count": 1
+    }
+  ],
+  "coordination": {
+    "forward_graph": [
+      {
+        "source": "ztb_qaz",
+        "target": "aidarkhankussainov",
+        "count": 2
+      }
+    ],
+    "synchronized_pairs": [],
+    "originators": []
+  },
+  "owner_signals": {
+    "tengrinews": {
+      "title": "Tengrinews.kz - Новости Казахстана",
+      "about": "Официальный канал Tengrinews.kz. Новости Казахстана.\n\nОбратная связь и реклама → @tengri_infobot \n\nQazaqsha: @tengri_kz\nFeed: @tengri_feed\nLive: @tengri_live\nAstana: @tengriastana\nAlmaty: @tengrialmaty",
+      "channel_type": "Новостной портал",
+      "participants": 247656,
+      "linked_chat": null,
+      "first_msg_date": "2015-12-10T12:13:28+00:00",
+      "domains": [],
+      "mentions": [],
+      "bots": [],
+      "phones": [],
+      "emails": [
+        "consul.kazembassy@gmail.com"
+      ],
+      "ad_marker_hits": 8
+    },
+    "zakonkz": {
+      "title": "Zakon.kz - Новости Казахстана и мира",
+      "about": "Новости, которым доверяют\n\nНовости на казахском: t.me/zakonkz_kaz\n\nФото, видео, обращения и вопросы по рекламе — @zakonkz_bot\n\nНаписать модератору: @mod_chatkz",
+      "channel_type": "Новостной портал",
+      "participants": 203243,
+      "linked_chat": "1208833686",
+      "first_msg_date": "2017-01-04T05:33:10+00:00",
+      "domains": [],
+      "mentions": [
+        "zakonkz_bot"
+      ],
+      "bots": [
+        "zakonkz_bot"
+      ],
+      "phones": [],
+      "emails": [],
+      "ad_marker_hits": 26
+    },
+    "ztb_qaz": {
+      "title": "ZTB NEWS - Новости Казахстана",
+      "about": "Общественно-политическое издание ZTB NEWS\n\nСайт издания: ztbnews.kz\nБот для обратной связи: @ZTBNews_bot\nZTB в WhatsApp: wa.me/77779419900\nПочта: info@ztb.kz\nПо вопросам рекламы: ad@ztb.kz\nВыходные данные СМИ: ztbnews.kz/about",
+      "channel_type": "Сетевое издание",
+      "participants": 168717,
+      "linked_chat": null,
+      "first_msg_date": "2017-07-23T17:57:32+00:00",
+      "domains": [],
+      "mentions": [
+        "ztbnews_bot"
+      ],
+      "bots": [
+        "ztbnews_bot"
+      ],
+      "phones": [],
+      "emails": [
+        "ad@ztb.kz",
+        "info@ztb.kz"
+      ],
+      "ad_marker_hits": 7
+    },
+    "informburo_kz": {
+      "title": "Informburo.kz – Новости Казахстана",
+      "about": "Рассказываем о том, что происходит в стране и мире.\n\nСАЙТ: https://informburo.kz/ \n\nНАШИ СОЦСЕТИ: \nInstagram: https://www.instagram.com/informburo.kz/\n\nWhatsApp: https://whatsapp.com/channel/0029VaPTiE71NCrWRHOC5v0T",
+      "channel_type": "Новостной портал",
+      "participants": 31102,
+      "linked_chat": null,
+      "first_msg_date": "2016-11-06T05:47:06+00:00",
+      "domains": [],
+      "mentions": [],
+      "bots": [],
+      "phones": [
+        "+7 708 055 87 08",
+        "+7 708 388 00 01"
+      ],
+      "emails": [
+        "bakad@barr.kz"
+      ],
+      "ad_marker_hits": 8
+    },
+    "kaztag_tg": {
+      "title": "KazTAG",
+      "about": "Казахское Телеграфное Агентство. Будьте в курсе всех важных новостей. \n\nhttps://t.me/KazTAG_Editor\n\nastana@kaztag.kz",
+      "channel_type": "Информагентство",
+      "participants": 114629,
+      "linked_chat": "1763927720",
+      "first_msg_date": "2020-07-21T04:16:37+00:00",
+      "domains": [
+        "nasdaq.com",
+        "sec.gov"
+      ],
+      "mentions": [
+        "arman"
+      ],
+      "bots": [],
+      "phones": [],
+      "emails": [
+        "astana@kaztag.kz"
+      ],
+      "ad_marker_hits": 4
+    },
+    "vlastkz": {
+      "title": "Власть - Новости Казахстана",
+      "about": "Айтары бар Власть / Интернет-журнал со своим мнением.\n\nВласть басылымын қолдау / Поддержать Власть: https://donate.vlast.kz\n\nСвязь с редакцией: @Vlastkzbot",
+      "channel_type": "Аналитика/расследования",
+      "participants": 25359,
+      "linked_chat": null,
+      "first_msg_date": "2016-04-09T07:16:26+00:00",
+      "domains": [],
+      "mentions": [],
+      "bots": [],
+      "phones": [],
+      "emails": [],
+      "ad_marker_hits": 6
+    },
+    "ulysmediatg": {
+      "title": "ВЫХОД К ПРАВДЕ",
+      "about": "Медиа без запретных тем \n\n📱 ULYSMEDIA APP — ОТКРЫТЬ → https://t.me/ulysmedia_app_bot/app\nГлавные новости — всегда под рукой.\n\nОбратная связь через бот: @media_ulys_bot",
+      "channel_type": "Новостной портал",
+      "participants": 25533,
+      "linked_chat": null,
+      "first_msg_date": "2021-09-13T03:50:07+00:00",
+      "domains": [
+        "t.me"
+      ],
+      "mentions": [
+        "rehankhan_hvac_tips",
+        "thorn_on_fire"
+      ],
+      "bots": [],
+      "phones": [
+        "+7 701 196 94 06",
+        "+7 706 608 86 80"
+      ],
+      "emails": [],
+      "ad_marker_hits": 18
+    }
+  }
+}

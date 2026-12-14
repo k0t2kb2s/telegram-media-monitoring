@@ -1,0 +1,8 @@
+channel,title,type,total,labeled_valid,criticism_any,criticism_own,reported_only,rejected,share_criticism_any,share_criticism_own,avg_views_own_criticism,avg_views_other,top_targets
+tengrinews,Tengrinews.kz - Новости Казахстана,Новостной портал,300,144,0,0,0,0,0.0,0.0,0.0,36571.3,
+zakonkz,Zakon.kz - Новости Казахстана и мира,Новостной портал,300,208,0,0,0,0,0.0,0.0,0.0,14317.5,
+ztb_qaz,ZTB NEWS - Новости Казахстана,Сетевое издание,300,99,0,0,0,0,0.0,0.0,0.0,14399.6,
+informburo_kz,Informburo.kz – Новости Казахстана,Новостной портал,300,175,0,0,0,0,0.0,0.0,0.0,2582.5,
+kaztag_tg,KazTAG,Информагентство,300,208,1,1,0,0,0.005,0.005,7444.0,7622.7,Акиматы(1)
+vlastkz,Власть - Новости Казахстана,Аналитика/расследования,300,141,2,2,0,0,0.014,0.014,3446.5,3322.9,Акиматы(2)
+ulysmediatg,ВЫХОД К ПРАВДЕ,Новостной портал,300,96,1,0,1,0,0.01,0.0,0.0,2579.1,
