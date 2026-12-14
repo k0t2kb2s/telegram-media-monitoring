@@ -11,6 +11,7 @@ from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.platypus import (
     Image,
+    KeepTogether,
     PageBreak,
     Paragraph,
     SimpleDocTemplate,
@@ -20,7 +21,14 @@ from reportlab.platypus import (
 )
 
 from .common import DATA, ROOT
-from .report import channel_rows, language_rows, percent, promotion_rows, top_targets
+from .report import (
+    channel_rows,
+    date_range,
+    language_rows,
+    percent,
+    promotion_rows,
+    top_targets,
+)
 from .store import connect
 
 
@@ -146,15 +154,15 @@ def build_pdf(conn, path=OUTPUT):
 
     story = [
         Spacer(1, 14 * mm),
-        Paragraph("Отчёт по пилотному мониторингу Telegram-каналов", title),
+        Paragraph("Мониторинг Telegram-СМИ Казахстана", title),
         Paragraph(
-            f"Период публикаций: {date_start[:10]} - {date_end[:10]}<br/>"
-            f"Сформирован: {datetime.now(timezone.utc).strftime('%d.%m.%Y %H:%M UTC')}",
+            f"Пилот: 7 каналов · {date_range(date_start, date_end)} · {total_posts} постов<br/>"
+            f"Отчёт от {datetime.now(timezone.utc).strftime('%d.%m.%Y')}",
             caption,
         ),
         Spacer(1, 10 * mm),
         report_table([
-            ["Каналов", "Публикаций", "Текстов", "Критика", "Рекламные признаки"],
+            ["Каналы", "Посты", "Разобрано", "Критика", "Реклама"],
             [str(len(channels)), str(total_posts), str(text_posts),
              str(quality["criticism_detected"]),
              str((promotion["explicit_ad"] or 0) + (promotion["likely"] or 0) + (promotion["possible"] or 0))],
@@ -163,39 +171,42 @@ def build_pdf(conn, path=OUTPUT):
     ]
     overview = ASSETS / "overview-viewport.jpg"
     if overview.exists():
-        story.extend([report_image(overview), Paragraph("Общий экран дашборда", caption)])
+        story.extend([report_image(overview), Paragraph("Дашборд, вкладка «Обзор».", caption)])
 
     story.extend([
         PageBreak(),
-        Paragraph("1. Выборка и качество", heading),
+        Paragraph("1. Что собрали", heading),
         Paragraph(
-            f"В базе {total_posts} публикаций из семи пилотных каналов. "
-            f"Проанализированы {text_posts} текстов и подписей. "
-            f"{total_posts - text_posts} публикации без текста не обрабатывались: "
-            "OCR и распознавание аудио/видео в пилот не входили.", body,
+            f"{total_posts} постов из семи каналов за пять недель. Разобрали {text_posts} текстов "
+            f"и подписей. {total_posts - text_posts} поста без текста — фото и видео, их не трогали.",
+            body,
         ),
         report_table([
             ["Показатель", "Количество", "Доля"],
-            ["Валидные результаты", str(quality["valid"]), percent(quality["valid"], quality["analyzed"])],
-            ["Отклонено валидатором", str(quality["invalid"]), percent(quality["invalid"], quality["analyzed"])],
-            ["Требуют ручной проверки", str(quality["pending"]), percent(quality["pending"], quality["analyzed"])],
-            ["Без замечаний и review-флагов", str(quality["accepted"]), percent(quality["accepted"], quality["analyzed"])],
+            ["Разобрано", str(quality["analyzed"]), "100%"],
+            ["Валидно", str(quality["valid"]), percent(quality["valid"], quality["analyzed"])],
+            ["Подтверждено", str(quality["accepted"]), percent(quality["accepted"], quality["analyzed"])],
+            ["На проверке", str(quality["pending"]), percent(quality["pending"], quality["analyzed"])],
+            ["Отклонено", str(quality["invalid"]), percent(quality["invalid"], quality["analyzed"])],
         ], [95 * mm, 35 * mm, 35 * mm]),
         Spacer(1, 6 * mm),
-        Paragraph("Результат считается предварительным до ручной проверки контрольной выборки. Невалидные ответы не входят в итоговые агрегаты.", note),
-        Paragraph("Языки публикаций", subheading),
+        Paragraph(
+            f"{quality['pending']} ответов ждут ручной проверки. Пока их не разобрали, "
+            "цифры ниже — предварительные.",
+            note,
+        ),
+        Paragraph("Языки", subheading),
         report_table([
-            ["Язык", "Проанализировано", "Валидно", "Найдена критика"],
+            ["Язык", "Разобрано", "Валидно", "Критика"],
             ["RU", str(languages["ru"]["analyzed"]), str(languages["ru"]["valid"]), str(languages["ru"]["criticism"])],
             ["KK", str(languages["kk"]["analyzed"]), str(languages["kk"]["valid"]), str(languages["kk"]["criticism"])],
         ], [35 * mm, 45 * mm, 40 * mm, 45 * mm]),
         Paragraph("2. Критика", heading),
         Paragraph(
-            f"Критика обнаружена в {quality['criticism_detected']} публикациях. "
-            f"Структурную проверку прошли {quality['criticism_valid']}; "
-            f"из них {confirmed_criticism} подтверждены и вошли в агрегаты, "
-            f"{quality['criticism_pending']} ожидают ручной проверки. "
-            "Для каждого события сохранены источник критики, цель, причина, позиция канала и дословное доказательство.",
+            f"Критика есть в {quality['criticism_detected']} постах. Проверку на цель и цитату "
+            f"прошли {quality['criticism_valid']}, подтверждено {confirmed_criticism}, "
+            f"ещё {quality['criticism_pending']} ждут проверки. Причина перекоса — глоссарий: "
+            "393 из 627 проверок упираются в новые цели, которых нет в config/entities_kz.json.",
             body,
         ),
     ])
@@ -210,36 +221,42 @@ def build_pdf(conn, path=OUTPUT):
         ])
     story.extend([
         report_table(channel_data, [42 * mm, 21 * mm, 22 * mm, 27 * mm, 25 * mm, 33 * mm]),
-        Paragraph("Цели в подтверждённых событиях", subheading),
+        Paragraph("Подтверждённые цели", subheading),
         report_table(
             [["Цель", "Событий"]] + [[paragraph(target, body), str(count)] for target, count in targets],
             [135 * mm, 35 * mm],
         ),
     ])
+    pending_note = None
     if pending_targets:
         pending_text = "; ".join(
             f"{escape(target)} — {count}" for target, count in pending_targets
         )
-        story.append(Paragraph(
-            "В очереди проверки чаще встречаются: " + pending_text +
-            ". Эти события не входят в подтверждённые агрегаты.",
-            note,
-        ))
+        pending_note = (
+            "В очереди чаще всего: " + pending_text +
+            ". Это заметные сигналы, но в агрегаты они не входят до проверки."
+        )
     story.append(PageBreak())
     criticism_image = ASSETS / "criticism.jpg"
     if criticism_image.exists():
         story.extend([
-            Paragraph("Карточки событий критики", heading),
+            Paragraph("Цели критики", heading),
             report_image(criticism_image, max_height=190 * mm),
-            Paragraph("Раздел «Цели критики»: показаны и подтверждённые, и ожидающие проверки события — каждое со статусом.", caption),
-            PageBreak(),
+            Paragraph("В таблице видны и подтверждённые, и ожидающие проверки события — каждое со статусом.", caption),
         ])
+        if pending_note:
+            story.append(Paragraph(pending_note, note))
+        story.append(PageBreak())
 
     story.extend([
-        Paragraph("3. Рекламные признаки", heading),
+        Paragraph("3. Реклама", heading),
         Paragraph(
-            "Оценка разделяет прямую маркировку, вероятные рекламные материалы и возможные сигналы. "
-            "Категории «вероятно» и «возможно» не доказывают оплату публикации.", body,
+            f"{((promotion['explicit_ad'] or 0) + (promotion['likely'] or 0) + (promotion['possible'] or 0))} "
+            f"валидных поста с признаками рекламы: {promotion['explicit_ad'] or 0} с прямой маркировкой, "
+            f"{promotion['likely'] or 0} — вероятная реклама, {promotion['possible'] or 0} — слабые сигналы. "
+            f"Ещё {(quality['promotion_all'] or 0) - ((promotion['explicit_ad'] or 0) + (promotion['likely'] or 0) + (promotion['possible'] or 0))} "
+            "находок отсечены валидатором или ждут проверки.",
+            body,
         ),
         report_table([
             ["Категория", "Количество"],
@@ -248,9 +265,7 @@ def build_pdf(conn, path=OUTPUT):
             ["Возможные признаки", str(promotion["possible"] or 0)],
         ], [135 * mm, 35 * mm]),
         Paragraph(
-            "Учтены только валидные результаты; ещё "
-            f"{(quality['promotion_all'] or 0) - ((promotion['explicit_ad'] or 0) + (promotion['likely'] or 0) + (promotion['possible'] or 0))} "
-            "находок отклонены валидатором или ожидают проверки.",
+            "«Маркировка» и «вероятно» — рабочие сигналы. «Возможно» — только повод посмотреть руками.",
             note,
         ),
     ])
@@ -262,16 +277,17 @@ def build_pdf(conn, path=OUTPUT):
         ])
     story.extend([
         Spacer(1, 5 * mm),
-        report_table(promotion_data, [65 * mm, 35 * mm, 35 * mm, 35 * mm]),
+        KeepTogether([
+            report_table(promotion_data, [65 * mm, 35 * mm, 35 * mm, 35 * mm]),
+        ]),
         Spacer(1, 7 * mm),
     ])
     promotion_image = ASSETS / "promotions.jpg"
     if promotion_image.exists():
         story.extend([
-            PageBreak(),
-            Paragraph("Карточки рекламных находок", heading),
-            report_image(promotion_image, max_height=150 * mm),
-            Paragraph("Для каждой находки сохранены выгодоприобретатель, причина, доказательство и формальные сигналы.", caption),
+            Spacer(1, 6 * mm),
+            report_image(promotion_image, max_height=98 * mm),
+            Paragraph("Дашборд, вкладка «Рекламные признаки»: выгодоприобретатель, причина, доказательство и сигналы.", caption),
         ])
 
     story.extend([
@@ -282,34 +298,38 @@ def build_pdf(conn, path=OUTPUT):
     if forward_edges:
         edge = forward_edges[0]
         story.append(Paragraph(
-            f"Зафиксирована связь пересылок: @{escape(edge['source'])} → "
-            f"@{escape(edge['target'])}, публикаций: {edge['count']}.", body,
+            f"Один след: @{escape(edge['source'])} → "
+            f"@{escape(edge['target'])}, постов: {edge['count']}.", body,
         ))
     else:
-        story.append(Paragraph("Устойчивые связи пересылок не выявлены.", body))
+        story.append(Paragraph("Следов пересылок в выборке нет.", body))
     story.extend([
         Paragraph(
-            f"Синхронных пар, прошедших текущий порог: "
-            f"{len(coordination.get('synchronized_pairs', []))}.", body,
+            f"Синхронных пар выше порога: "
+            f"{len(coordination.get('synchronized_pairs', []))}. Для вывода о сетке этого мало.", body,
         ),
         Paragraph("Ограничения", subheading),
-        Paragraph("• Показатели относятся только к семи каналам и выбранному периоду.<br/>"
-                  "• Изображения, видео, аудио и комментарии не анализировались.<br/>"
-                  "• Автоматическая оценка не устанавливает факт оплаты, координации или редакционного умысла.<br/>"
-                  "• Перед внешним использованием нужно проверить очередь и контрольную выборку из 100 публикаций.", body),
+        Paragraph("• Пилот: 7 каналов из 40.<br/>"
+                  "• Посты без текста (фото и видео) не разбирали: OCR и распознавание видео не подключали.<br/>"
+                  "• Контрольную выборку вручную не размечали, поэтому F1 не считали. Качество пока подтверждено только структурной проверкой.<br/>"
+                  "• Автоматическая разметка не доказывает оплату или сговор. Это материал для проверки, а не вывод.", body),
+        Paragraph("Что дальше", subheading),
+        Paragraph("1. Расширить config/entities_kz.json — это снимет около 390 проверок.<br/>"
+                  "2. Разметить 50–100 постов вручную и посчитать F1.<br/>"
+                  "3. Включить остальные каналы из channels.txt и пересобрать матрицу.", body),
     ])
     review_image = ASSETS / "review.jpg"
     if review_image.exists():
         story.extend([
             Spacer(1, 5 * mm),
             report_image(review_image, max_height=145 * mm),
-            Paragraph("Очередь ручной проверки содержит ссылку на пост, причину и уверенность классификации.", caption),
+            Paragraph("Очередь: ссылка на пост, причина и уверенность.", caption),
         ])
 
     document = SimpleDocTemplate(
         str(path), pagesize=A4, rightMargin=20 * mm, leftMargin=20 * mm,
         topMargin=18 * mm, bottomMargin=20 * mm,
-        title="Отчёт по пилотному мониторингу Telegram-каналов",
+        title="Мониторинг Telegram-СМИ Казахстана: пилот",
         author="",
     )
     document.build(story, onFirstPage=footer, onLaterPages=footer)
