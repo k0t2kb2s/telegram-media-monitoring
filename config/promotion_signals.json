@@ -1,0 +1,14 @@
+{
+  "signals": [
+    "ad_marker",
+    "partner_material",
+    "call_to_action",
+    "purchase_contact",
+    "discount_or_offer",
+    "affiliate_link",
+    "one_sided_praise",
+    "promotional_language",
+    "repeated_brand_mentions",
+    "native_ad_format"
+  ]
+}

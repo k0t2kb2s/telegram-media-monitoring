@@ -1,0 +1,31 @@
+[collect]
+max_posts = 300
+months = 6
+sleep_between_channels = 3.0
+retry_count = 3
+max_flood_wait = 900
+
+[gate]
+threshold = 2.0
+
+[dedup]
+hamming = 6
+
+[analyze]
+max_tokens = 12000
+max_posts = 2000
+min_text_length = 15
+use_gate = false
+prompt_version = "v6-criticism-promotion"
+request_batch_size = 5
+timeout_seconds = 300
+max_retries = 3
+retry_seconds = 5
+
+[gold]
+random_posts = 80
+hard_posts = 20
+seed = 42
+
+[coordination]
+window_hours = 6

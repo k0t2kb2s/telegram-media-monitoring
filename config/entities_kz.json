@@ -1,0 +1,21 @@
+{
+  "note": "Сид-глоссарий. Расширяй по частым целям из labeled_sample.csv.",
+  "entities": [
+    {"canonical_id": "tokayev", "name": "Токаев", "type": "person",
+     "aliases": ["токаев", "касым-жомарт токаев", "президент"]},
+    {"canonical_id": "nazarbayev", "name": "Назарбаев", "type": "person",
+     "aliases": ["назарбаев", "елбасы"]},
+    {"canonical_id": "akorda", "name": "Акорда", "type": "govbody",
+     "aliases": ["акорда", "администрация президента"]},
+    {"canonical_id": "government_kz", "name": "Правительство РК", "type": "govbody",
+     "aliases": ["правительство", "кабмин", "кабинет министров"]},
+    {"canonical_id": "mazhilis", "name": "Мажилис", "type": "govbody",
+     "aliases": ["мажилис", "парламент", "депутаты"]},
+    {"canonical_id": "amanat", "name": "Amanat", "type": "party",
+     "aliases": ["аманат", "nur otan", "нур отан"]},
+    {"canonical_id": "natsbank", "name": "Нацбанк РК", "type": "govbody",
+     "aliases": ["нацбанк", "национальный банк"]},
+    {"canonical_id": "akimat", "name": "Акиматы", "type": "govbody",
+     "aliases": ["акимат", "аким"]}
+  ]
+}

@@ -1,0 +1,3 @@
+telethon>=1.36
+openai>=1.55
+reportlab>=4.0
